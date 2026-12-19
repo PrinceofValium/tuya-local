@@ -1,1 +1,104 @@
-name: LSC Aurora 3225183 (experimental)# Product ID is not yet known; intentionally omitted rather than guessed.entities:  - entity: light    name: Aurora    dps:      - id: 101        type: boolean        name: switch      - id: 110        type: integer        name: brightness        range:          min: 10          max: 1000  - entity: light    name: Ambient    dps:      - id: 102        type: boolean        name: switch      - id: 24        type: hex        name: rgbhsv        format:          - name: h            bytes: 2            range:              min: 0              max: 360          - name: s            bytes: 2            range:              min: 0              max: 1000          - name: v            bytes: 2            range:              min: 10              max: 1000  - entity: light    name: White    dps:      - id: 103        type: boolean        name: switch      - id: 22        type: integer        name: brightness        range:          min: 10          max: 1000      - id: 23        type: integer        name: color_temp        range:          min: 0          max: 1000        # Provisional UI estimate only, not a confirmed product specification.        # Raw direction observed: 0 warm, 1000 cool; endpoints are an        # unconfirmed UI estimate, not a product specification.        mapping:          - target_range:              min: 2700              max: 6500  - entity: number    name: White CCT (0 warm–100 cool)    category: config    dps:      - id: 23        type: integer        name: value        range:          min: 0          max: 1000        unit: "%"        mapping:          - target_range:              min: 0              max: 100  - entity: select    name: Preset    category: config    dps:      - id: 104        type: string        name: option        mapping:          - dps_val: "1"            value: Red          - dps_val: "2"            value: Green          - dps_val: "3"            value: Blue          - dps_val: "4"            value: Red & Green          - dps_val: "5"            value: Red & Blue          - dps_val: "6"            value: Green & Blue          - dps_val: "7"            value: RGB1          - dps_val: "8"            value: RGB2
+name: LSC Aurora 3225183 (experimental)
+# Product ID is not yet known; intentionally omitted rather than guessed.
+entities:
+  - entity: light
+    name: Aurora
+    dps:
+      - id: 101
+        type: boolean
+        name: switch
+      - id: 110
+        type: integer
+        name: brightness
+        range:
+          min: 10
+          max: 1000
+  - entity: light
+    name: Ambient
+    dps:
+      - id: 102
+        type: boolean
+        name: switch
+      - id: 24
+        type: hex
+        name: rgbhsv
+        format:
+          - name: h
+            bytes: 2
+            range:
+              min: 0
+              max: 360
+          - name: s
+            bytes: 2
+            range:
+              min: 0
+              max: 1000
+          - name: v
+            bytes: 2
+            range:
+              min: 10
+              max: 1000
+  - entity: light
+    name: White
+    dps:
+      - id: 103
+        type: boolean
+        name: switch
+      - id: 22
+        type: integer
+        name: brightness
+        range:
+          min: 10
+          max: 1000
+      - id: 23
+        type: integer
+        name: color_temp
+        range:
+          min: 0
+          max: 1000
+        # Provisional UI estimate only, not a confirmed product specification.
+        # Raw direction observed: 0 warm, 1000 cool; endpoints are an
+        # unconfirmed UI estimate, not a product specification.
+        mapping:
+          - target_range:
+              min: 2700
+              max: 6500
+  - entity: number
+    name: White CCT (0 warm–100 cool)
+    category: config
+    dps:
+      - id: 23
+        type: integer
+        name: value
+        range:
+          min: 0
+          max: 1000
+        unit: "%"
+        mapping:
+          - target_range:
+              min: 0
+              max: 100
+  - entity: select
+    name: Preset
+    category: config
+    dps:
+      - id: 104
+        type: string
+        name: option
+        mapping:
+          - dps_val: "1"
+            value: Red
+          - dps_val: "2"
+            value: Green
+          - dps_val: "3"
+            value: Blue
+          - dps_val: "4"
+            value: Red & Green
+          - dps_val: "5"
+            value: Red & Blue
+          - dps_val: "6"
+            value: Green & Blue
+          - dps_val: "7"
+            value: RGB1
+          - dps_val: "8"
+            value: RGB2
